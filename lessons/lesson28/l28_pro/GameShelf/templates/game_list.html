@@ -36,12 +36,12 @@
     </form>
 
     {% if games %}
+        <p class="catalog-count">Showing {{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count }} games</p>
         <section class="game-grid" aria-label="Games">
             {% for game in games %}
                 <article class="game-card">
                     <img class="game-cover" src="{{ game.cover_url }}" alt="Cover of {{ game.title }}" loading="lazy" width="460" height="215">
                     <div class="game-card-content">
-                        <p class="card-number">{{ forloop.counter|stringformat:'02d' }}</p>
                         <h2>
                             <a class="game-card-link" href="{% url 'gameshelf:game_detail' game.pk %}">
                                 {{ game.title }}
@@ -57,11 +57,22 @@
                 </article>
             {% endfor %}
         </section>
+        {% if page.has_other_pages %}
+            <nav class="catalog-pagination" aria-label="Catalog pages">
+                {% if page.has_previous %}
+                    <a class="button" rel="prev" href="{% querystring page=page.previous_page_number %}">Previous</a>
+                {% endif %}
+                <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+                {% if page.has_next %}
+                    <a class="button" rel="next" href="{% querystring page=page.next_page_number %}">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
     {% else %}
         <div class="empty-state">
             <h2>No games found</h2>
-            <p>Try changing the search or filters, or add a game in the admin panel.</p>
-            <a class="button" href="{% url 'admin:index' %}">Open admin panel</a>
+            <p>Try another title or clear the filters to browse the full catalog.</p>
+            <a class="button" href="{% url 'gameshelf:game_list' %}">Reset catalog</a>
         </div>
     {% endif %}
 

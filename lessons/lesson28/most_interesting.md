@@ -253,7 +253,7 @@ ForeignKey łączy wpis z użytkownikiem i grą. TextChoices nadaje czytelne naz
 
 ## Wyszukiwanie i filtry w jednym miejscu
 
-Źródło: [l28_pro/GameShelf/views.py — filtered_games](l28_pro/GameShelf/views.py#L33).
+Źródło: [l28_pro/GameShelf/views.py — filtered_games](l28_pro/GameShelf/views.py#L34).
 
 ```python
 def filtered_games(params):
@@ -279,7 +279,7 @@ Formularz najpierw sprawdza parametry URL. cleaned_data zawiera już prawidłowe
 
 ## Trzy podpowiedzi z bazy
 
-Źródło: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L60).
+Źródło: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L62).
 
 ```python
 @require_GET
@@ -323,7 +323,7 @@ ModelForm bierze walidatory i typy z modelu. Jawne fields ogranicza edycję do s
 
 ## Sprawdzenie właściciela przed edycją
 
-Źródło: [l28_pro/GameShelf/views.py — edit_library_entry](l28_pro/GameShelf/views.py#L149).
+Źródło: [l28_pro/GameShelf/views.py — edit_library_entry](l28_pro/GameShelf/views.py#L151).
 
 ```python
 @login_required
@@ -350,7 +350,7 @@ get_object_or_404 filtruje jednocześnie po pk i request.user. Użytkownik nie m
 
 ## GET potwierdza, POST usuwa
 
-Źródło: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L169).
+Źródło: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L171).
 
 ```python
 @login_required

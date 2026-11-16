@@ -8,16 +8,18 @@
       name="description"
       content="GameShelf - a personal PC game catalog."
     />
-    <link rel="stylesheet" href="{% static 'GameShelf/styles.css' %}?v=0.9.0.3-card-tags" />
+    <link rel="stylesheet" href="{% static 'GameShelf/styles.css' %}?v=0.10.0" />
     <title>{% block title %}GameShelf{% endblock %}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="container header-content">
         <a class="brand" href="{% url 'gameshelf:home' %}">GameShelf</a>
         <nav aria-label="Main navigation">
           <a href="{% url 'gameshelf:home' %}">Home</a>
           <a href="{% url 'gameshelf:game_list' %}">Game catalog</a>
+          <a href="{% url 'swagger-ui' %}">API docs</a>
           {% if user.is_authenticated %}
           <a href="{% url 'gameshelf:my_library' %}">My Library</a>
           <span class="nav-user">{{ user.username }}</span>
@@ -29,11 +31,11 @@
           <a href="{% url 'gameshelf:login' %}">Log in</a>
           <a href="{% url 'gameshelf:register' %}">Register</a>
           {% endif %}
-          <a href="{% url 'admin:index' %}">Admin</a>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
         </nav>
       </div>
     </header>
-    <main class="container page-content">
+    <main id="main-content" class="container page-content" tabindex="-1">
       {% if messages %}
       <div class="messages" aria-live="polite">
         {% for message in messages %}

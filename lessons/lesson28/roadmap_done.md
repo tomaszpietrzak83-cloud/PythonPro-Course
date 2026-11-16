@@ -381,6 +381,15 @@ Status: done.
 - Verified 24 live HTML/API tag filters against database results, combined title/genre/tag filtering, tag links on game details and source rankings for three representative games.
 - Re-running tag import reports zero pending games and performs no source requests. Nine new tests cover ranking, collisions, preservation, resumption and filtering.
 
+## Version 0.10.0 - Frontend Polish
+
+Status: done.
+
+- Added 24 games per page, a result count and pagination links that retain search and filters.
+- Improved navigation, keyboard focus, the empty catalog state and narrow-screen controls.
+- Kept Django templates and the existing CSS theme as the frontend implementation.
+- Browser checks at 390 px: catalog, second page, registration, login, details, wishlist and entry editing; no horizontal overflow in the catalog or library.
+
 ## Next Version
 
-Continue with: Version 0.10.0 - Frontend Polish.
+Continue with: Version 1.0.0 - Final Review.

@@ -226,7 +226,7 @@ nav {
   margin-bottom: 0;
 }
 .errorlist {
-  color: #ffb7c3;
+  color: #ffd3dd;
 }
 .message {
   padding: 1rem 1.25rem;
@@ -237,6 +237,7 @@ nav {
 .message.success {
   border-color: #a6d8bf;
   background: #234f48;
+  color: #f3fff8;
 }
 .library-actions {
   margin-top: 1.5rem;
@@ -287,8 +288,7 @@ nav a:hover,
   box-shadow: var(--shadow);
 }
 
-.eyebrow,
-.card-number {
+.eyebrow {
   margin: 0 0 0.75rem;
   color: var(--accent);
   font-size: 0.76rem;
@@ -479,10 +479,6 @@ h1 {
   margin-top: 1.5rem;
 }
 
-.card-number {
-  color: #a0a9bd;
-}
-
 .empty-state {
   padding: 3rem;
   text-align: center;
@@ -562,6 +558,35 @@ h1 {
   margin-bottom: 0;
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.catalog-count { margin: 1rem 0 0; color: var(--muted); }
+.catalog-pagination { justify-content: center; margin-top: 1.5rem; }
+.catalog-pagination .button { margin: 0; }
+.catalog-filters > div { min-width: 0; }
+.game-card h2, .detail-card h1, .detail-card h2 { overflow-wrap: anywhere; }
+.message.info { background: #293451; color: #f3f7ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card { transition: none; }
+  .game-card:hover { transform: none; }
+}
+
 @media (max-width: 720px) {
   .header-content,
   .page-heading {
@@ -585,4 +610,8 @@ h1 {
   .detail-card {
     padding: 2rem 1.5rem;
   }
+
+  .catalog-filters > div { flex: 1 1 100%; }
+  .catalog-filters input, .catalog-filters select { width: 100%; }
+  .empty-state { padding: 1.5rem; }
 }

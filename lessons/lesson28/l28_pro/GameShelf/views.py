@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -51,9 +52,10 @@ def filtered_games(params):
 
 def game_list(request):
     games, filter_form = filtered_games(request.GET)
-    games = games.prefetch_related("tags")
+    page = Paginator(games.prefetch_related("tags"), 24).get_page(request.GET.get("page"))
     return render(
-        request, "game_list.html", {"games": games, "filter_form": filter_form}
+        request, "game_list.html",
+        {"games": page.object_list, "filter_form": filter_form, "page": page},
     )
 
 

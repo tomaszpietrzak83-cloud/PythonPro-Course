@@ -24,7 +24,7 @@ Implementacja: [l28_pro/l28_pro/settings.py](l28_pro/l28_pro/settings.py#L1).
 3. Podłączyć routing projektu.
 4. Dodać odnośnik do admina.
 
-Implementacja: [l28_pro/GameShelf/views.py — home](l28_pro/GameShelf/views.py#L17).
+Implementacja: [l28_pro/GameShelf/views.py — home](l28_pro/GameShelf/views.py#L18).
 
 ## Wersja 0.0.3 — Pierwszy model
 
@@ -45,7 +45,7 @@ Implementacja: [l28_pro/GameShelf/models.py — Game](l28_pro/GameShelf/models.p
 2. Pokazać tytuły oraz skrócone opisy.
 3. Połączyć katalog ze stroną główną odnośnikami.
 
-Implementacja: [l28_pro/GameShelf/views.py — game_list](l28_pro/GameShelf/views.py#L52).
+Implementacja: [l28_pro/GameShelf/views.py — game_list](l28_pro/GameShelf/views.py#L53).
 
 ## Wersja 0.0.5 — Szczegóły gry
 
@@ -56,7 +56,7 @@ Implementacja: [l28_pro/GameShelf/views.py — game_list](l28_pro/GameShelf/view
 3. Podlinkować gry w katalogu.
 4. Zwracać 404 przez get_object_or_404 dla nieistniejącej gry.
 
-Implementacja: [l28_pro/GameShelf/views.py — game_detail](l28_pro/GameShelf/views.py#L75).
+Implementacja: [l28_pro/GameShelf/views.py — game_detail](l28_pro/GameShelf/views.py#L77).
 
 ## Wersja 0.1.0 — Minimalna użyteczna aplikacja
 
@@ -111,7 +111,7 @@ Implementacja: [l28_pro/GameShelf/models.py — Tag](l28_pro/GameShelf/models.py
 3. Zachować czytelne parametry URL.
 4. Od pierwszego znaku sugerować maksymalnie 3 tytuły z lokalnej bazy.
 
-Implementacja: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L60).
+Implementacja: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L62).
 
 ## Wersja 0.1.4.1 — Seeder 100 fikcyjnych gier
 
@@ -136,7 +136,7 @@ Implementacja: [l28_pro/GameShelf/management/commands/seed_db.py — Command.han
 4. Dodać widok i szablon rejestracji.
 5. Sprawdzić rejestrację w przeglądarce.
 
-Implementacja: [l28_pro/GameShelf/views.py — register](l28_pro/GameShelf/views.py#L21).
+Implementacja: [l28_pro/GameShelf/views.py — register](l28_pro/GameShelf/views.py#L22).
 
 ## Wersja 0.2.1 — Model UserGame
 
@@ -159,7 +159,7 @@ Implementacja: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/mode
 3. Przenosić istniejący wpis z wishlisty do owned.
 4. Wyświetlić komunikat sukcesu.
 
-Implementacja: [l28_pro/GameShelf/views.py — add_to_owned](l28_pro/GameShelf/views.py#L94).
+Implementacja: [l28_pro/GameShelf/views.py — add_to_owned](l28_pro/GameShelf/views.py#L96).
 
 ## Wersja 0.2.3 — Wishlist
 
@@ -170,7 +170,7 @@ Implementacja: [l28_pro/GameShelf/views.py — add_to_owned](l28_pro/GameShelf/v
 3. Wybrać regułę dla posiadanej gry: obecnie pozostaje owned.
 4. Pokazać komunikat i zapobiegać duplikatom.
 
-Implementacja: [l28_pro/GameShelf/views.py — add_to_wishlist](l28_pro/GameShelf/views.py#L107).
+Implementacja: [l28_pro/GameShelf/views.py — add_to_wishlist](l28_pro/GameShelf/views.py#L109).
 
 ## Wersja 0.2.4 — Moja biblioteka
 
@@ -181,7 +181,7 @@ Implementacja: [l28_pro/GameShelf/views.py — add_to_wishlist](l28_pro/GameShel
 3. Dodać filtry all/owned/wishlist.
 4. Dodać My Library do nawigacji.
 
-Implementacja: [l28_pro/GameShelf/views.py — my_library](l28_pro/GameShelf/views.py#L125).
+Implementacja: [l28_pro/GameShelf/views.py — my_library](l28_pro/GameShelf/views.py#L127).
 
 ## Wersja 0.3.0 — Status, ocena i notatka
 
@@ -205,7 +205,7 @@ Implementacja: [l28_pro/GameShelf/forms.py — UserGameEditForm](l28_pro/GameShe
 4. Wyświetlać komunikat.
 5. Przetestować ochronę cudzych wpisów.
 
-Implementacja: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L169).
+Implementacja: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L171).
 
 ## Wersja 0.4.0 — Wygodniejszy panel admina
 
@@ -345,7 +345,7 @@ Implementacja: [l28_pro/GameShelf/management/commands/import_steam.py — Comman
 
 ## Wersja 0.10.0 — Dopracowanie interfejsu
 
-**Stan: zaplanowane.** Cel: Ułatwić codzienne korzystanie z gotowego backendu.
+**Stan: wykonane.** Cel: Ułatwić codzienne korzystanie z gotowego backendu.
 
 1. Przejrzeć home, katalog, szczegóły, logowanie/rejestrację i bibliotekę.
 2. Wybrać Bootstrap, Flowbite lub htmx.
@@ -353,7 +353,7 @@ Implementacja: [l28_pro/GameShelf/management/commands/import_steam.py — Comman
 4. Dodać puste stany oraz komunikaty.
 5. Sprawdzić wąski ekran.
 
-Miejsce do rozbudowy: [l28_pro/GameShelf/templates/base.html](l28_pro/GameShelf/templates/base.html#L1).
+Implementacja: [l28_pro/GameShelf/templates/base.html](l28_pro/GameShelf/templates/base.html#L1).
 
 ## Wersja 1.0.0 — Przegląd końcowy
 

@@ -2,19 +2,19 @@
 
 > Plik generowany przez `update_docs.py`. Status pochodzi z `roadmap_done.md`, a fragmenty kodu i numery linii z aktualnych plików. Opisy PL: `docs_pl_data.py`.
 
-<p style="color:red"><strong>Stan realizacji:</strong> Ukończono GameShelf do 0.9.0.3. W kodzie zdefiniowano 128 testów; wynik ich wykonania opisuje roadmap_done.md.</p>
+<p style="color:red"><strong>Stan realizacji:</strong> Ukończono GameShelf do 0.10.0. W kodzie zdefiniowano 130 testów; wynik ich wykonania opisuje roadmap_done.md.</p>
 
 ## Zrealizowane etapy i miejsca w kodzie
 
 <p style="color:red"><strong>Wykonane: 0.0.1 — Uruchomienie projektu.</strong> Gdzie: <a href="l28_pro/l28_pro/settings.py#L1">l28_pro/l28_pro/settings.py, okolice linii 1</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.0.2 — Pierwsza strona.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L17">l28_pro/GameShelf/views.py, okolice linii 17</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.0.2 — Pierwsza strona.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L18">l28_pro/GameShelf/views.py, okolice linii 18</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.0.3 — Pierwszy model.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L39">l28_pro/GameShelf/models.py, okolice linii 39</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.0.4 — Katalog gier.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L52">l28_pro/GameShelf/views.py, okolice linii 52</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.0.4 — Katalog gier.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L53">l28_pro/GameShelf/views.py, okolice linii 53</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.0.5 — Szczegóły gry.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L75">l28_pro/GameShelf/views.py, okolice linii 75</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.0.5 — Szczegóły gry.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L77">l28_pro/GameShelf/views.py, okolice linii 77</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.1.0 — Minimalna użyteczna aplikacja.</strong> Gdzie: <a href="l28_pro/GameShelf/templates/base.html#L1">l28_pro/GameShelf/templates/base.html, okolice linii 1</a>.</p>
 
@@ -24,23 +24,23 @@
 
 <p style="color:red"><strong>Wykonane: 0.1.3 — Tagi.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L28">l28_pro/GameShelf/models.py, okolice linii 28</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.1.4 — Wyszukiwanie.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L60">l28_pro/GameShelf/views.py, okolice linii 60</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.1.4 — Wyszukiwanie.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L62">l28_pro/GameShelf/views.py, okolice linii 62</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.1.4.1 — Seeder 100 fikcyjnych gier.</strong> Gdzie: <a href="l28_pro/GameShelf/management/commands/seed_db.py#L144">l28_pro/GameShelf/management/commands/seed_db.py, okolice linii 144</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.2.0 — Rejestracja i logowanie.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L21">l28_pro/GameShelf/views.py, okolice linii 21</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.2.0 — Rejestracja i logowanie.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L22">l28_pro/GameShelf/views.py, okolice linii 22</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.2.1 — Model UserGame.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L76">l28_pro/GameShelf/models.py, okolice linii 76</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.2.2 — Dodawanie do posiadanych.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L94">l28_pro/GameShelf/views.py, okolice linii 94</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.2.2 — Dodawanie do posiadanych.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L96">l28_pro/GameShelf/views.py, okolice linii 96</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.2.3 — Wishlist.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L107">l28_pro/GameShelf/views.py, okolice linii 107</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.2.3 — Wishlist.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L109">l28_pro/GameShelf/views.py, okolice linii 109</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.2.4 — Moja biblioteka.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L125">l28_pro/GameShelf/views.py, okolice linii 125</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.2.4 — Moja biblioteka.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L127">l28_pro/GameShelf/views.py, okolice linii 127</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.3.0 — Status, ocena i notatka.</strong> Gdzie: <a href="l28_pro/GameShelf/forms.py#L42">l28_pro/GameShelf/forms.py, okolice linii 42</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.3.1 — Usuwanie z biblioteki.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L169">l28_pro/GameShelf/views.py, okolice linii 169</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.3.1 — Usuwanie z biblioteki.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L171">l28_pro/GameShelf/views.py, okolice linii 171</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.4.0 — Wygodniejszy panel admina.</strong> Gdzie: <a href="l28_pro/GameShelf/admin.py#L50">l28_pro/GameShelf/admin.py, okolice linii 50</a>.</p>
 
@@ -61,6 +61,8 @@
 <p style="color:red"><strong>Wykonane: 0.9.0.2 — Dodatkowe endpointy i demonstracja Swaggera.</strong> Gdzie: <a href="l28_pro/l28_pro/urls.py#L1">l28_pro/l28_pro/urls.py, okolice linii 1</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.9.0.3 — Import Steam bez klucza.</strong> Gdzie: <a href="l28_pro/GameShelf/management/commands/import_steam.py#L146">l28_pro/GameShelf/management/commands/import_steam.py, okolice linii 146</a>.</p>
+
+<p style="color:red"><strong>Wykonane: 0.10.0 — Dopracowanie interfejsu.</strong> Gdzie: <a href="l28_pro/GameShelf/templates/base.html#L1">l28_pro/GameShelf/templates/base.html, okolice linii 1</a>.</p>
 
 
 ---
@@ -388,7 +390,7 @@ Dzięki `drf-spectacular` można to opisać w dokumentacji API tak, aby endpoint
 
 ## 8. Podsumowanie
 
-<p style="color:red"><strong>Stan realizacji:</strong> Aktualny stan: do 0.9.0.3. Szczegóły wersji są w roadmapPL.md i roadmap_done.md; wybrane rzeczywiste bloki kodu objaśnia most_interesting.md.</p>
+<p style="color:red"><strong>Stan realizacji:</strong> Aktualny stan: do 0.10.0. Szczegóły wersji są w roadmapPL.md i roadmap_done.md; wybrane rzeczywiste bloki kodu objaśnia most_interesting.md.</p>
 
 
 W tej lekcji pojawiły się najważniejsze elementy dokumentacji API:
