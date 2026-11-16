@@ -3,7 +3,7 @@ from django.db import IntegrityError, transaction
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from .models import Game, UserGame
+from ..models import Game, UserGame
 
 
 class LibraryEditTests(TestCase):

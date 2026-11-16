@@ -4,8 +4,8 @@ from unittest.mock import patch
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 
-from .management.commands.import_steam_tags import get_tag, save_tags, top_tags
-from .models import Game, Tag
+from ..management.commands.import_steam_tags import get_tag, save_tags, top_tags
+from ..models import Game, Tag
 
 MODULE = "GameShelf.management.commands.import_steam_tags"
 

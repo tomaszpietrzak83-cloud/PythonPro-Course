@@ -7,7 +7,7 @@ from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 from PIL import Image
 
-from .models import Game
+from ..models import Game
 
 REQUEST = "GameShelf.management.commands.import_games.requests.get"
 

@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
-from .models import Game, Genre, Tag, UserGame
+from ..models import Game, Genre, Tag, UserGame
 
 
 class CatalogAPITests(APITestCase):

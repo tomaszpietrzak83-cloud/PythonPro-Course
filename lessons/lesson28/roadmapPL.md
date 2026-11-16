@@ -148,7 +148,7 @@ Implementacja: [l28_pro/GameShelf/views.py — register](l28_pro/GameShelf/views
 4. Zarejestrować model w adminie.
 5. Przetestować ograniczenie unikalności.
 
-Implementacja: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L76).
+Implementacja: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L78).
 
 ## Wersja 0.2.2 — Dodawanie do posiadanych
 
@@ -241,7 +241,7 @@ Implementacja: [l28_pro/GameShelf/management/commands/seed_db.py — Command.see
 5. Wyświetlić go w katalogu i szczegółach; sprawdzić brak okładki.
 6. Przechowywać plik w media, a jego ścieżkę w bazie; bez zewnętrznego importu.
 
-Implementacja: [l28_pro/GameShelf/test_covers.py — CoverUploadTests.test_admin_upload_stores_file_path_and_displays_cover](l28_pro/GameShelf/test_covers.py#L53).
+Implementacja: [l28_pro/GameShelf/tests/test_covers.py — CoverUploadTests.test_admin_upload_stores_file_path_and_displays_cover](l28_pro/GameShelf/tests/test_covers.py#L53).
 
 ## Wersja 0.6.0 — Okładki
 
@@ -252,7 +252,7 @@ Implementacja: [l28_pro/GameShelf/test_covers.py — CoverUploadTests.test_admin
 3. Wyświetlać okładki w katalogu i szczegółach.
 4. Nie przerywać działania strony przy braku pliku.
 
-Implementacja: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L63).
+Implementacja: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L65).
 
 ## Wersja 0.7.0 — Testy najważniejszych funkcji
 
@@ -265,7 +265,7 @@ Implementacja: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShel
 5. Sprawdzić ochronę cudzych wpisów przed edycją.
 6. Przeprowadzić test całego przepływu z rzeczywistą sesją i CSRF.
 
-Implementacja: [l28_pro/GameShelf/test_workflows.py — PlayerWorkflowTests](l28_pro/GameShelf/test_workflows.py#L8).
+Implementacja: [l28_pro/GameShelf/tests/test_workflows.py — PlayerWorkflowTests](l28_pro/GameShelf/tests/test_workflows.py#L8).
 
 ## Wersja 0.8.0 — Opcjonalny import zewnętrzny
 

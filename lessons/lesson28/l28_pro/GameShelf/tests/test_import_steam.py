@@ -5,12 +5,12 @@ from urllib.error import HTTPError, URLError
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 
-from .management.commands.import_steam import (
+from ..management.commands.import_steam import (
     fetch_json,
     image_url,
     release_date,
 )
-from .models import Game
+from ..models import Game
 
 MODULE = "GameShelf.management.commands.import_steam"
 COVER = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/header.jpg"

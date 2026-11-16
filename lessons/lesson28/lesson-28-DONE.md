@@ -30,7 +30,7 @@
 
 <p style="color:red"><strong>Wykonane: 0.2.0 — Rejestracja i logowanie.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L22">l28_pro/GameShelf/views.py, okolice linii 22</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.2.1 — Model UserGame.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L76">l28_pro/GameShelf/models.py, okolice linii 76</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.2.1 — Model UserGame.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L78">l28_pro/GameShelf/models.py, okolice linii 78</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.2.2 — Dodawanie do posiadanych.</strong> Gdzie: <a href="l28_pro/GameShelf/views.py#L96">l28_pro/GameShelf/views.py, okolice linii 96</a>.</p>
 
@@ -46,11 +46,11 @@
 
 <p style="color:red"><strong>Wykonane: 0.5.0 — Rozszerzony seeder.</strong> Gdzie: <a href="l28_pro/GameShelf/management/commands/seed_db.py#L115">l28_pro/GameShelf/management/commands/seed_db.py, okolice linii 115</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.5.0.1 — Upload i wyświetlanie obrazów.</strong> Gdzie: <a href="l28_pro/GameShelf/test_covers.py#L53">l28_pro/GameShelf/test_covers.py, okolice linii 53</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.5.0.1 — Upload i wyświetlanie obrazów.</strong> Gdzie: <a href="l28_pro/GameShelf/tests/test_covers.py#L53">l28_pro/GameShelf/tests/test_covers.py, okolice linii 53</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.6.0 — Okładki.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L63">l28_pro/GameShelf/models.py, okolice linii 63</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.6.0 — Okładki.</strong> Gdzie: <a href="l28_pro/GameShelf/models.py#L65">l28_pro/GameShelf/models.py, okolice linii 65</a>.</p>
 
-<p style="color:red"><strong>Wykonane: 0.7.0 — Testy najważniejszych funkcji.</strong> Gdzie: <a href="l28_pro/GameShelf/test_workflows.py#L8">l28_pro/GameShelf/test_workflows.py, okolice linii 8</a>.</p>
+<p style="color:red"><strong>Wykonane: 0.7.0 — Testy najważniejszych funkcji.</strong> Gdzie: <a href="l28_pro/GameShelf/tests/test_workflows.py#L8">l28_pro/GameShelf/tests/test_workflows.py, okolice linii 8</a>.</p>
 
 <p style="color:red"><strong>Wykonane: 0.8.0 — Opcjonalny import zewnętrzny.</strong> Gdzie: <a href="l28_pro/GameShelf/management/commands/import_games.py#L83">l28_pro/GameShelf/management/commands/import_games.py, okolice linii 83</a>.</p>
 

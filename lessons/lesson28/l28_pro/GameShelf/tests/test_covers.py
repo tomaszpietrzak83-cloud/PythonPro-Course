@@ -12,7 +12,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
-from .models import Game, UserGame
+from ..models import Game, UserGame
 
 
 def uploaded_cover(name="test-cover.png"):

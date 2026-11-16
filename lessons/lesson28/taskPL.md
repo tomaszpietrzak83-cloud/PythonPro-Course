@@ -26,9 +26,9 @@ projektu, chyba że obecnego rzeczywiście nie da się naprawić.
 | Konfiguracja panelu admina | Wykonane (0.4.0) | [l28_pro/GameShelf/admin.py — GameAdmin](l28_pro/GameShelf/admin.py#L50) |
 | Faker: 100 gier FAKE i polecenie seed_db | Wykonane (0.1.4.1) | [l28_pro/GameShelf/management/commands/seed_db.py — Command.handle](l28_pro/GameShelf/management/commands/seed_db.py#L144) |
 | Seeder użytkowników i bibliotek | Wykonane (0.5.0) | [l28_pro/GameShelf/management/commands/seed_db.py — Command.seed_libraries](l28_pro/GameShelf/management/commands/seed_db.py#L115) |
-| Upload i wyświetlanie ImageField | Wykonane (0.5.0.1) | [l28_pro/GameShelf/test_covers.py — CoverUploadTests.test_admin_upload_stores_file_path_and_displays_cover](l28_pro/GameShelf/test_covers.py#L53) |
-| Domyślna okładka i brakujące pliki | Wykonane (0.6.0) | [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L63) |
-| Testy najważniejszych funkcji | Wykonane (0.7.0) | [l28_pro/GameShelf/test_workflows.py — PlayerWorkflowTests](l28_pro/GameShelf/test_workflows.py#L8) |
+| Upload i wyświetlanie ImageField | Wykonane (0.5.0.1) | [l28_pro/GameShelf/tests/test_covers.py — CoverUploadTests.test_admin_upload_stores_file_path_and_displays_cover](l28_pro/GameShelf/tests/test_covers.py#L53) |
+| Domyślna okładka i brakujące pliki | Wykonane (0.6.0) | [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L65) |
+| Testy najważniejszych funkcji | Wykonane (0.7.0) | [l28_pro/GameShelf/tests/test_workflows.py — PlayerWorkflowTests](l28_pro/GameShelf/tests/test_workflows.py#L8) |
 | API REST | Wykonane (0.9.0) | [l28_pro/l28_pro/urls.py](l28_pro/l28_pro/urls.py#L1) |
 | OpenAPI, Swagger UI i ReDoc | Wykonane (0.9.0.1) | [l28_pro/l28_pro/urls.py](l28_pro/l28_pro/urls.py#L1) |
 | Operacje biblioteki w API i demonstracja Swaggera | Wykonane (0.9.0.2) | [l28_pro/l28_pro/urls.py](l28_pro/l28_pro/urls.py#L1) |

@@ -7,8 +7,8 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 
-from .management.commands.seed_db import SEED_USER_GROUP
-from .models import Game, Genre, Tag, UserGame
+from ..management.commands.seed_db import SEED_USER_GROUP
+from ..models import Game, Genre, Tag, UserGame
 
 
 class SeederTests(TestCase):

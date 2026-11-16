@@ -6,7 +6,7 @@ To rzeczywisty kod projektu, nie uproszczone kopie. Numery linii i treść są o
 
 ## Dziesięć najpopularniejszych tagów
 
-Źródło: [l28_pro/GameShelf/management/commands/import_steam_tags.py — top_tags](l28_pro/GameShelf/management/commands/import_steam_tags.py#L15).
+Źródło: [l28_pro/GameShelf/management/commands/import_steam_tags.py — top_tags](l28_pro/GameShelf/management/commands/import_steam_tags.py#L16).
 
 ```python
 def top_tags(payload, appid):
@@ -21,8 +21,10 @@ def top_tags(payload, appid):
         (
             (name.strip(), votes)
             for name, votes in tags.items()
-            if isinstance(name, str) and 0 < len(name.strip()) <= 80
-            and type(votes) is int and votes > 0
+            if isinstance(name, str)
+            and 0 < len(name.strip()) <= 80
+            and type(votes) is int
+            and votes > 0
         ),
         key=lambda item: (-item[1], item[0].casefold()),
     )
@@ -175,7 +177,7 @@ Pobieranie dopuszcza wyłącznie znany host HTTPS, bez przekierowań. Limit bajt
 
 ## Relacje i ograniczenia bazy
 
-Źródło: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L76).
+Źródło: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L78).
 
 ```python
 class UserGame(models.Model):
@@ -442,7 +444,7 @@ seed_instance odtwarza te same losowania. get_or_create szuka istniejącej pary 
 
 ## Okładka albo bezpieczny placeholder
 
-Źródło: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L63).
+Źródło: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L65).
 
 ```python
     @property
@@ -459,7 +461,7 @@ seed_instance odtwarza te same losowania. get_or_create szuka istniejącej pary 
 
 ## Test prawdziwego uploadu do admina
 
-Źródło: [l28_pro/GameShelf/test_covers.py — CoverUploadTests.test_admin_upload_stores_file_path_and_displays_cover](l28_pro/GameShelf/test_covers.py#L53).
+Źródło: [l28_pro/GameShelf/tests/test_covers.py — CoverUploadTests.test_admin_upload_stores_file_path_and_displays_cover](l28_pro/GameShelf/tests/test_covers.py#L53).
 
 ```python
     def test_admin_upload_stores_file_path_and_displays_cover(self):
@@ -484,7 +486,7 @@ Test przesyła rzeczywisty PNG jako plik formularza, sprawdza przekierowanie, ś
 
 ## Test całego przepływu z CSRF
 
-Źródło: [l28_pro/GameShelf/test_workflows.py — PlayerWorkflowTests.test_register_discover_save_edit_remove_and_logout](l28_pro/GameShelf/test_workflows.py#L58).
+Źródło: [l28_pro/GameShelf/tests/test_workflows.py — PlayerWorkflowTests.test_register_discover_save_edit_remove_and_logout](l28_pro/GameShelf/tests/test_workflows.py#L58).
 
 ```python
     def test_register_discover_save_edit_remove_and_logout(self):

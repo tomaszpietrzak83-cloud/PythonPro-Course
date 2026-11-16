@@ -7,7 +7,7 @@ from django.test import SimpleTestCase
 
 class PolishDocumentationTests(SimpleTestCase):
     def test_generated_learning_documents_match_current_sources(self):
-        lesson = Path(__file__).resolve().parents[2]
+        lesson = Path(__file__).resolve().parents[3]
         result = subprocess.run(
             [sys.executable, str(lesson / "update_docs.py"), "--check"],
             capture_output=True,

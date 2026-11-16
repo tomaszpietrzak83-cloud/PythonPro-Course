@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
-from .models import Game, Genre, Studio, Tag, UserGame
+from ..models import Game, Genre, Studio, Tag, UserGame
 
 
 class GameShelfAdminTests(TestCase):

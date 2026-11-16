@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Game, Genre, Tag
+from ..models import Game, Genre, Tag
 
 
 class CatalogPageTests(TestCase):

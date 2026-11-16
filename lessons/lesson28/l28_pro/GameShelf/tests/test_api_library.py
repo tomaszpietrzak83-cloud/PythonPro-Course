@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework.test import APIClient, APITestCase
 
-from .models import Game, UserGame
+from ..models import Game, UserGame
 
 
 class LibraryWriteTests(APITestCase):
