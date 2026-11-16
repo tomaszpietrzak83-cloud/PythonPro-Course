@@ -37,6 +37,11 @@ class Tag(models.Model):
 
 
 class Game(models.Model):
+    steam_app_id = models.PositiveBigIntegerField(
+        null=True, blank=True, unique=True
+    )
+    external_cover_url = models.URLField(max_length=1000, blank=True)
+    steam_tags_imported_at = models.DateTimeField(null=True, blank=True, editable=False)
     rawg_id = models.PositiveBigIntegerField(null=True, blank=True, unique=True)
     seed_key = models.CharField(
         max_length=80, unique=True, null=True, blank=True, editable=False
@@ -57,9 +62,11 @@ class Game(models.Model):
 
     @property
     def cover_url(self):
-        """Use a static cover when no file was uploaded or the file is missing."""
+        """Prefer a local upload, then an external image, then the placeholder."""
         if self.cover and self.cover.storage.exists(self.cover.name):
             return self.cover.url
+        if self.external_cover_url:
+            return self.external_cover_url
         return static("GameShelf/cover-placeholder.svg")
 
     def __str__(self):

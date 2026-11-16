@@ -319,6 +319,7 @@ class MyLibraryTests(TestCase):
     def test_library_loads_games_without_a_query_per_entry(self):
         self.client.force_login(self.user)
         # Session + authenticated user + entries with joined games/studios.
-        with self.assertNumQueries(3):
+        # Tags for all games are fetched together in one extra query.
+        with self.assertNumQueries(4):
             response = self.client.get(reverse("gameshelf:my_library"))
             self.assertEqual(len(response.context["entries"]), 2)

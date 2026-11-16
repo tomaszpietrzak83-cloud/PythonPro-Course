@@ -83,6 +83,9 @@ STAGES = [
     ("0.9.0.2", "Dodatkowe endpointy i demonstracja Swaggera", "Pokazać walidację i różne metody HTTP na bibliotece.",
      "Dodać POST /api/v1/library/ (201, duplikat 400)|Dodać GET /api/v1/library/{id}/|Dodać PATCH do list_type, statusu, oceny i notatki|Dodać DELETE własnego wpisu|Ograniczać każdy odczyt i zapis do request.user; cudze ID zwracają 404|Rozszerzyć OpenAPI o walidację i kody 200/201/204/400/404 oraz błędy logowania i CSRF|Przetestować poprawne i błędne operacje|W Swaggerze znaleźć FAKE, dodać wishlistę, przenieść do owned, pokazać błąd oceny i usunąć wpis",
      "l28_pro/l28_pro/urls.py"),
+    ("0.9.0.3", "Import Steam bez klucza", "Pobrać około 1000 popularnych gier z obrazkami zewnętrznymi.",
+     "Pobrać pierwszą stronę SteamSpy według szacowanej liczby właścicieli|Uzupełnić szczegóły z Steam Store bez klucza|Zapisać steam_app_id i external_cover_url|Pokazać poziome obrazki w proporcji 460:215 bez kadrowania (object-fit: contain)|Użyć ciemnofioletowego tła, jasnych kart teal i kanarkowych napisów z delikatną poświatą|Rozszerzyć link tytułu na cały kafelek, zachowując osobne akcje biblioteki i widoczny fokus klawiatury|Pokazać tagi na kafelkach katalogu i biblioteki jako osobne linki filtrujące katalog|Pobrać tagi zbiorczo przez prefetch_related|Pomijać DLC i brakujące dane|Zachować ręczne zmiany oraz wznawiać import|Testować retry, limit, zewnętrzne obrazki i tytuły Unicode w konsoli Windows|Pobrać 10 najpopularniejszych tagów SteamSpy dla każdej istniejącej gry|Zapisać postęp i zachować ręczne tagi|Sprawdzić filtrowanie HTML i API po tagach",
+     "l28_pro/GameShelf/management/commands/import_steam.py::Command.handle"),
     ("0.10.0", "Dopracowanie interfejsu", "Ułatwić codzienne korzystanie z gotowego backendu.",
      "Przejrzeć home, katalog, szczegóły, logowanie/rejestrację i bibliotekę|Wybrać Bootstrap, Flowbite lub htmx|Poprawić nawigację, formularze, karty i odstępy|Dodać puste stany oraz komunikaty|Sprawdzić wąski ekran",
      "l28_pro/GameShelf/templates/base.html"),
@@ -92,6 +95,10 @@ STAGES = [
 ]
 
 INTERESTING = [
+    ("Dziesięć najpopularniejszych tagów", "l28_pro/GameShelf/management/commands/import_steam_tags.py::top_tags",
+     "sorted porządkuje pary po malejącej liczbie głosów. Zbiór seen usuwa warianty różniące się wielkością liter. Limit dotyczy dziesięciu różnych nazw, a dane wejściowe są sprawdzane przed zapisem."),
+    ("Import Steam: zapis jednej gry", "l28_pro/GameShelf/management/commands/import_steam.py::save_game",
+     "get_or_create identyfikuje grę po steam_app_id i zachowuje ręczne edycje. transaction.atomic zapisuje grę razem z relacjami; błąd kolejnej gry nie cofa ukończonych wpisów. Obraz pozostaje adresem URL."),
     ("Edycja przez REST API", "l28_pro/GameShelf/api.py::LibraryDetail.patch",
      "Widok pobiera wpis z kolekcji ograniczonej do request.user. Transakcja obejmuje blokadę edytowanego wiersza, walidację zmian i zapis. partial=True pozwala wysłać tylko zmieniane pola; opis OpenAPI rozdziela dane wejściowe i odpowiedź."),
     ("Import zewnętrznej okładki", "l28_pro/GameShelf/management/commands/import_games.py::download_cover",

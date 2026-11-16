@@ -56,7 +56,7 @@ Implementacja: [l28_pro/GameShelf/views.py — game_list](l28_pro/GameShelf/view
 3. Podlinkować gry w katalogu.
 4. Zwracać 404 przez get_object_or_404 dla nieistniejącej gry.
 
-Implementacja: [l28_pro/GameShelf/views.py — game_detail](l28_pro/GameShelf/views.py#L74).
+Implementacja: [l28_pro/GameShelf/views.py — game_detail](l28_pro/GameShelf/views.py#L75).
 
 ## Wersja 0.1.0 — Minimalna użyteczna aplikacja
 
@@ -111,7 +111,7 @@ Implementacja: [l28_pro/GameShelf/models.py — Tag](l28_pro/GameShelf/models.py
 3. Zachować czytelne parametry URL.
 4. Od pierwszego znaku sugerować maksymalnie 3 tytuły z lokalnej bazy.
 
-Implementacja: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L59).
+Implementacja: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L60).
 
 ## Wersja 0.1.4.1 — Seeder 100 fikcyjnych gier
 
@@ -148,7 +148,7 @@ Implementacja: [l28_pro/GameShelf/views.py — register](l28_pro/GameShelf/views
 4. Zarejestrować model w adminie.
 5. Przetestować ograniczenie unikalności.
 
-Implementacja: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L69).
+Implementacja: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L76).
 
 ## Wersja 0.2.2 — Dodawanie do posiadanych
 
@@ -159,7 +159,7 @@ Implementacja: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/mode
 3. Przenosić istniejący wpis z wishlisty do owned.
 4. Wyświetlić komunikat sukcesu.
 
-Implementacja: [l28_pro/GameShelf/views.py — add_to_owned](l28_pro/GameShelf/views.py#L93).
+Implementacja: [l28_pro/GameShelf/views.py — add_to_owned](l28_pro/GameShelf/views.py#L94).
 
 ## Wersja 0.2.3 — Wishlist
 
@@ -170,7 +170,7 @@ Implementacja: [l28_pro/GameShelf/views.py — add_to_owned](l28_pro/GameShelf/v
 3. Wybrać regułę dla posiadanej gry: obecnie pozostaje owned.
 4. Pokazać komunikat i zapobiegać duplikatom.
 
-Implementacja: [l28_pro/GameShelf/views.py — add_to_wishlist](l28_pro/GameShelf/views.py#L106).
+Implementacja: [l28_pro/GameShelf/views.py — add_to_wishlist](l28_pro/GameShelf/views.py#L107).
 
 ## Wersja 0.2.4 — Moja biblioteka
 
@@ -181,7 +181,7 @@ Implementacja: [l28_pro/GameShelf/views.py — add_to_wishlist](l28_pro/GameShel
 3. Dodać filtry all/owned/wishlist.
 4. Dodać My Library do nawigacji.
 
-Implementacja: [l28_pro/GameShelf/views.py — my_library](l28_pro/GameShelf/views.py#L124).
+Implementacja: [l28_pro/GameShelf/views.py — my_library](l28_pro/GameShelf/views.py#L125).
 
 ## Wersja 0.3.0 — Status, ocena i notatka
 
@@ -205,7 +205,7 @@ Implementacja: [l28_pro/GameShelf/forms.py — UserGameEditForm](l28_pro/GameShe
 4. Wyświetlać komunikat.
 5. Przetestować ochronę cudzych wpisów.
 
-Implementacja: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L167).
+Implementacja: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L169).
 
 ## Wersja 0.4.0 — Wygodniejszy panel admina
 
@@ -252,7 +252,7 @@ Implementacja: [l28_pro/GameShelf/test_covers.py — CoverUploadTests.test_admin
 3. Wyświetlać okładki w katalogu i szczegółach.
 4. Nie przerywać działania strony przy braku pliku.
 
-Implementacja: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L58).
+Implementacja: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L63).
 
 ## Wersja 0.7.0 — Testy najważniejszych funkcji
 
@@ -278,7 +278,7 @@ Implementacja: [l28_pro/GameShelf/test_workflows.py — PlayerWorkflowTests](l28
 5. Pobierać okładki do media i przypisywać je do Game.cover; URL źródła może być metadanymi.
 6. Czytelnie obsłużyć błędy API.
 
-Implementacja: [l28_pro/GameShelf/management/commands/import_games.py — Command.handle](l28_pro/GameShelf/management/commands/import_games.py#L72).
+Implementacja: [l28_pro/GameShelf/management/commands/import_games.py — Command.handle](l28_pro/GameShelf/management/commands/import_games.py#L83).
 
 ## Wersja 0.9.0 — Podstawowe API
 
@@ -321,6 +321,27 @@ Implementacja: [l28_pro/l28_pro/urls.py](l28_pro/l28_pro/urls.py#L1).
 8. W Swaggerze znaleźć FAKE, dodać wishlistę, przenieść do owned, pokazać błąd oceny i usunąć wpis.
 
 Implementacja: [l28_pro/l28_pro/urls.py](l28_pro/l28_pro/urls.py#L1).
+
+## Wersja 0.9.0.3 — Import Steam bez klucza
+
+**Stan: wykonane.** Cel: Pobrać około 1000 popularnych gier z obrazkami zewnętrznymi.
+
+1. Pobrać pierwszą stronę SteamSpy według szacowanej liczby właścicieli.
+2. Uzupełnić szczegóły z Steam Store bez klucza.
+3. Zapisać steam_app_id i external_cover_url.
+4. Pokazać poziome obrazki w proporcji 460:215 bez kadrowania (object-fit: contain).
+5. Użyć ciemnofioletowego tła, jasnych kart teal i kanarkowych napisów z delikatną poświatą.
+6. Rozszerzyć link tytułu na cały kafelek, zachowując osobne akcje biblioteki i widoczny fokus klawiatury.
+7. Pokazać tagi na kafelkach katalogu i biblioteki jako osobne linki filtrujące katalog.
+8. Pobrać tagi zbiorczo przez prefetch_related.
+9. Pomijać DLC i brakujące dane.
+10. Zachować ręczne zmiany oraz wznawiać import.
+11. Testować retry, limit, zewnętrzne obrazki i tytuły Unicode w konsoli Windows.
+12. Pobrać 10 najpopularniejszych tagów SteamSpy dla każdej istniejącej gry.
+13. Zapisać postęp i zachować ręczne tagi.
+14. Sprawdzić filtrowanie HTML i API po tagach.
+
+Implementacja: [l28_pro/GameShelf/management/commands/import_steam.py — Command.handle](l28_pro/GameShelf/management/commands/import_steam.py#L146).
 
 ## Wersja 0.10.0 — Dopracowanie interfejsu
 

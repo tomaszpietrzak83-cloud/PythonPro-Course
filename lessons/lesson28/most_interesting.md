@@ -4,27 +4,138 @@
 
 To rzeczywisty kod projektu, nie uproszczone kopie. Numery linii i treść są odświeżane przez generator.
 
+## Dziesięć najpopularniejszych tagów
+
+Źródło: [l28_pro/GameShelf/management/commands/import_steam_tags.py — top_tags](l28_pro/GameShelf/management/commands/import_steam_tags.py#L15).
+
+```python
+def top_tags(payload, appid):
+    if payload.get("appid") != appid:
+        raise ValueError("SteamSpy returned a different app ID")
+    tags = payload.get("tags")
+    if tags == []:
+        return []
+    if not isinstance(tags, dict):
+        raise ValueError("Missing or invalid tags")
+    ranked = sorted(
+        (
+            (name.strip(), votes)
+            for name, votes in tags.items()
+            if isinstance(name, str) and 0 < len(name.strip()) <= 80
+            and type(votes) is int and votes > 0
+        ),
+        key=lambda item: (-item[1], item[0].casefold()),
+    )
+    if tags and not ranked:
+        raise ValueError("No valid tag votes")
+    names, seen = [], set()
+    for name, _ in ranked:
+        if name.casefold() not in seen:
+            names.append(name)
+            seen.add(name.casefold())
+        if len(names) == 10:
+            break
+    return names
+```
+
+sorted porządkuje pary po malejącej liczbie głosów. Zbiór seen usuwa warianty różniące się wielkością liter. Limit dotyczy dziesięciu różnych nazw, a dane wejściowe są sprawdzane przed zapisem.
+
+## Import Steam: zapis jednej gry
+
+Źródło: [l28_pro/GameShelf/management/commands/import_steam.py — save_game](l28_pro/GameShelf/management/commands/import_steam.py#L91).
+
+```python
+@transaction.atomic
+def save_game(appid, detail):
+    """Commit each complete game separately so an interrupted import can resume."""
+    description = (
+        detail.get("short_description")
+        or detail.get("detailed_description")
+        or ""
+    )
+    game, created = Game.objects.get_or_create(
+        steam_app_id=appid,
+        defaults={
+            "title": detail["name"].strip()[:120],
+            "description": unescape(strip_tags(description))
+            if isinstance(description, str)
+            else "",
+            "external_cover_url": image_url(detail.get("header_image")),
+            "release_date": release_date(detail.get("release_date")),
+        },
+    )
+    if not created:
+        return False
+    developers = detail.get("developers")
+    if (
+        isinstance(developers, list)
+        and developers
+        and isinstance(developers[0], str)
+    ):
+        name = developers[0].strip()[:120]
+        if name:
+            game.studio, _ = Studio.objects.get_or_create(name=name)
+            game.save(update_fields=["studio"])
+    genres = detail.get("genres")
+    for item in genres if isinstance(genres, list) else []:
+        name = item.get("description") if isinstance(item, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            continue
+        name = name.strip()[:80]
+        slug = slugify(name)[:80]
+        if slug:
+            genre = Genre.objects.filter(name=name).first()
+            if genre is None:
+                genre, _ = Genre.objects.get_or_create(
+                    slug=slug, defaults={"name": name}
+                )
+            game.genres.add(genre)
+    return True
+```
+
+get_or_create identyfikuje grę po steam_app_id i zachowuje ręczne edycje. transaction.atomic zapisuje grę razem z relacjami; błąd kolejnej gry nie cofa ukończonych wpisów. Obraz pozostaje adresem URL.
+
 ## Edycja przez REST API
 
-Źródło: [l28_pro/GameShelf/api.py — LibraryDetail.patch](l28_pro/GameShelf/api.py#L114).
+Źródło: [l28_pro/GameShelf/api.py — LibraryDetail.patch](l28_pro/GameShelf/api.py#L152).
 
 ```python
     @extend_schema(
-        tags=["My library"], summary="Update my saved game",
+        tags=["My library"],
+        summary="Update my saved game",
         description="Ratings are 1–10 or null. You can move wishlist to owned, but not owned to wishlist.",
         request=LibraryUpdateSerializer(partial=True),
-        responses={200: LibraryEntrySerializer, 400: INVALID_ENTRY, 403: FORBIDDEN, 404: NOT_FOUND},
+        responses={
+            200: LibraryEntrySerializer,
+            400: INVALID_ENTRY,
+            403: FORBIDDEN,
+            404: NOT_FOUND,
+        },
         examples=[
-            OpenApiExample("Move to owned", value={"list_type": "owned"}, request_only=True),
-            OpenApiExample("Rate a completed game", value={"play_status": "completed", "rating": 9}, request_only=True),
-            OpenApiExample("Rating outside range", value={"rating": ["Ensure this value is less than or equal to 10."]},
-                           response_only=True, status_codes=["400"]),
+            OpenApiExample(
+                "Move to owned", value={"list_type": "owned"}, request_only=True
+            ),
+            OpenApiExample(
+                "Rate a completed game",
+                value={"play_status": "completed", "rating": 9},
+                request_only=True,
+            ),
+            OpenApiExample(
+                "Rating outside range",
+                value={
+                    "rating": ["Ensure this value is less than or equal to 10."]
+                },
+                response_only=True,
+                status_codes=["400"],
+            ),
         ],
     )
     @transaction.atomic
     def patch(self, request, *args, **kwargs):
         entry = self.get_object()
-        serializer = LibraryUpdateSerializer(entry, data=request.data, partial=True)
+        serializer = LibraryUpdateSerializer(
+            entry, data=request.data, partial=True
+        )
         serializer.is_valid(raise_exception=True)
         return Response(self.get_serializer(serializer.save()).data)
 ```
@@ -33,7 +144,7 @@ Widok pobiera wpis z kolekcji ograniczonej do request.user. Transakcja obejmuje 
 
 ## Import zewnętrznej okładki
 
-Źródło: [l28_pro/GameShelf/management/commands/import_games.py — download_cover](l28_pro/GameShelf/management/commands/import_games.py#L37).
+Źródło: [l28_pro/GameShelf/management/commands/import_games.py — download_cover](l28_pro/GameShelf/management/commands/import_games.py#L42).
 
 ```python
 def download_cover(url):
@@ -42,7 +153,9 @@ def download_cover(url):
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc != "media.rawg.io":
         raise ValueError("Unsupported image host")
-    with requests.get(url, stream=True, timeout=(5, 20), allow_redirects=False) as response:
+    with requests.get(
+        url, stream=True, timeout=(5, 20), allow_redirects=False
+    ) as response:
         if response.status_code != 200:
             raise ValueError("Image request failed")
         content = bytearray()
@@ -62,7 +175,7 @@ Pobieranie dopuszcza wyłącznie znany host HTTPS, bez przekierowań. Limit bajt
 
 ## Relacje i ograniczenia bazy
 
-Źródło: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L69).
+Źródło: [l28_pro/GameShelf/models.py — UserGame](l28_pro/GameShelf/models.py#L76).
 
 ```python
 class UserGame(models.Model):
@@ -127,7 +240,10 @@ class UserGame(models.Model):
         ]
 
     def can_move_to(self, list_type):
-        return not (self.list_type == self.ListType.OWNED and list_type == self.ListType.WISHLIST)
+        return not (
+            self.list_type == self.ListType.OWNED
+            and list_type == self.ListType.WISHLIST
+        )
 
     def __str__(self):
         return f"{self.user} - {self.game} ({self.get_list_type_display()})"
@@ -163,7 +279,7 @@ Formularz najpierw sprawdza parametry URL. cleaned_data zawiera już prawidłowe
 
 ## Trzy podpowiedzi z bazy
 
-Źródło: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L59).
+Źródło: [l28_pro/GameShelf/views.py — game_suggestions](l28_pro/GameShelf/views.py#L60).
 
 ```python
 @require_GET
@@ -207,7 +323,7 @@ ModelForm bierze walidatory i typy z modelu. Jawne fields ogranicza edycję do s
 
 ## Sprawdzenie właściciela przed edycją
 
-Źródło: [l28_pro/GameShelf/views.py — edit_library_entry](l28_pro/GameShelf/views.py#L147).
+Źródło: [l28_pro/GameShelf/views.py — edit_library_entry](l28_pro/GameShelf/views.py#L149).
 
 ```python
 @login_required
@@ -234,7 +350,7 @@ get_object_or_404 filtruje jednocześnie po pk i request.user. Użytkownik nie m
 
 ## GET potwierdza, POST usuwa
 
-Źródło: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L167).
+Źródło: [l28_pro/GameShelf/views.py — remove_library_entry](l28_pro/GameShelf/views.py#L169).
 
 ```python
 @login_required
@@ -326,14 +442,16 @@ seed_instance odtwarza te same losowania. get_or_create szuka istniejącej pary 
 
 ## Okładka albo bezpieczny placeholder
 
-Źródło: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L58).
+Źródło: [l28_pro/GameShelf/models.py — Game.cover_url](l28_pro/GameShelf/models.py#L63).
 
 ```python
     @property
     def cover_url(self):
-        """Use a static cover when no file was uploaded or the file is missing."""
+        """Prefer a local upload, then an external image, then the placeholder."""
         if self.cover and self.cover.storage.exists(self.cover.name):
             return self.cover.url
+        if self.external_cover_url:
+            return self.external_cover_url
         return static("GameShelf/cover-placeholder.svg")
 ```
 

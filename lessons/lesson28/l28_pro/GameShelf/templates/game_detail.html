@@ -1,5 +1,4 @@
-{% extends 'base.html' %} {% block title %}{{ game.title }} | GameShelf{%
-endblock %} {% block content %}
+{% extends 'base.html' %} {% block title %}{{ game.title }} | GameShelf{% endblock %} {% block content %}
 <a class="text-link" href="{% url 'gameshelf:game_list' %}"
   >← Back to game catalog</a
 >
@@ -9,8 +8,8 @@ endblock %} {% block content %}
     class="game-cover detail-cover"
     src="{{ game.cover_url }}"
     alt="Cover of {{ game.title }}"
-    width="480"
-    height="640"
+    width="460"
+    height="215"
   />
   <p class="eyebrow">Game details</p>
   <h2>{{ game.title }}</h2>
@@ -26,6 +25,9 @@ endblock %} {% block content %}
     >{% if not forloop.last %}, {% endif %} {% empty %}Not assigned{% endfor %}
   </p>
   <p class="detail-description">{{ game.description }}</p>
+  {% if game.steam_app_id %}
+  <p>Game data and image: <a href="https://store.steampowered.com/app/{{ game.steam_app_id }}/">Steam</a>. Selection: <a href="https://steamspy.com/">SteamSpy</a>.</p>
+  {% endif %}
   {% if game.rawg_id %}
   <p>Game data and cover source: <a href="https://rawg.io/">RAWG</a></p>
   {% endif %}

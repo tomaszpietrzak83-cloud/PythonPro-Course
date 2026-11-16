@@ -51,6 +51,7 @@ def filtered_games(params):
 
 def game_list(request):
     games, filter_form = filtered_games(request.GET)
+    games = games.prefetch_related("tags")
     return render(
         request, "game_list.html", {"games": games, "filter_form": filter_form}
     )
@@ -128,6 +129,7 @@ def my_library(request):
         UserGame.objects
         .filter(user=request.user)
         .select_related("game", "game__studio")
+        .prefetch_related("game__tags")
         .order_by("game__title", "pk")
     )
     library_form = LibraryFilterForm(request.GET)

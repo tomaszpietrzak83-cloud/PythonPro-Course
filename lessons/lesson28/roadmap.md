@@ -462,6 +462,13 @@ Working result:
 - Swagger UI demonstrates GET, POST, PATCH, and DELETE with documented examples and errors.
 - These endpoints reuse existing GameShelf features; Swagger UI documents and calls them, while their logic remains in the application.
 
+## Version 0.9.0.3 - Steam Import Without API Key
+
+Import up to 1000 candidates from SteamSpy's most-owned first page, enriched
+with Steam Store details. Store external image URLs and unique Steam app IDs.
+Preserve edits, skip DLC/unavailable games, throttle requests, bound retries,
+and resume by skipping committed IDs. Validate with tests and a small live import.
+
 ## Version 0.10.0 - Frontend Polish
 
 Goal: improve the interface after the backend works.
@@ -520,3 +527,7 @@ After every version, answer these questions:
 5. Did I keep the code smaller than my ambition?
 
 If the answer to the first two questions is not yes, do not start the next version yet.
+
+### Steam tag enrichment
+
+Provide import_steam_tags for existing Steam games: fetch the ten most-voted distinct tags, preserve manual relations, checkpoint each successful game, resume interrupted runs and verify HTML/API tag filtering.

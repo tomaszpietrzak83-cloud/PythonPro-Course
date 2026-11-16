@@ -1,0 +1,7 @@
+{% if game.tags.all %}
+<ul class="game-tags" aria-label="Tags for {{ game.title }}">
+    {% for tag in game.tags.all %}
+    <li><a class="game-tag" href="{% url 'gameshelf:game_list' %}?tag={{ tag.slug|urlencode }}" aria-label="Filter games by tag: {{ tag.name }}">{{ tag.name }}</a></li>
+    {% endfor %}
+</ul>
+{% endif %}

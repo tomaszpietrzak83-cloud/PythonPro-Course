@@ -254,3 +254,14 @@ Your final GameShelf project should have:
 - optional external game import,
 - optional improved frontend,
 - small documented API with Swagger UI.
+
+## Version 0.9.0.3 - Steam Import Without API Key
+
+Import up to 1000 candidates from SteamSpy's most-owned first page, enriched
+with Steam Store details. Store external image URLs and unique Steam app IDs.
+Preserve edits, skip DLC/unavailable games, throttle requests, bound retries,
+and resume by skipping committed IDs. Validate with tests and a small live import.
+
+### Steam tag enrichment
+
+Provide import_steam_tags for existing Steam games: fetch the ten most-voted distinct tags, preserve manual relations, checkpoint each successful game, resume interrupted runs and verify HTML/API tag filtering.

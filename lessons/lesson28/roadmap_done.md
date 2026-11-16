@@ -356,6 +356,31 @@ Status: done.
   invalid rating 400 and removal of the demo entry 204.
 - All 111 GameShelf tests pass on PostgreSQL; OpenAPI validates without warnings.
 
+## Version 0.9.0.3 - Steam Import Without API Key
+
+Status: done.
+
+- Added import_steam with a default limit of 1000 SteamSpy candidates by estimated owners.
+- Steam Store details and external image URLs require no API key; images are not downloaded.
+- Added unique Steam IDs, bounded retries, throttling and per-game transactions for resuming.
+- Displayed tag chips on catalog and library cards. Tag links sit above the stretched card link, open the catalog filtered by tag, wrap on narrow cards and have visible keyboard focus. Prefetched tags for both lists to avoid per-card database queries. Browser verification confirmed a tag opens the filtered catalog and clicking card whitespace opens game details.
+- Made catalog and library cards clickable through a stretched native title link, with a visible keyboard focus outline and separately clickable library actions.
+- Added a dark purple page theme with light teal game cards and canary-yellow text; dark text edges and a subtle glow support readability. Updated form and navigation colors and the stylesheet cache version.
+- Catalog, library and detail images use a landscape 460:215 frame with object-fit: contain; full artwork remains visible, including differently proportioned uploads. Detail artwork fills the content width.
+- Preserved existing records; skipped unavailable entries and non-game products.
+- Applied migration 0012. Completed the live 1000-candidate import: 998 Steam games stored, 2 unavailable entries skipped (22380 and 205100).
+- Repeated the full command: created 0, reused 998, skipped 2; no duplicate Steam IDs.
+- All 998 entries have external image URLs, descriptions and studios; no cover files downloaded. Source metadata lacks genres for 2 games and a full release date for 1 game.
+- Verified catalog/search/filter/suggestions and API HTTP responses, plus detail/API/image decoding for 20 games spread across the imported list.
+- Fixed a Windows cp1250 console crash on Unicode game titles: progress output uses Steam IDs while titles retain their original characters. Added a regression test.
+- All 128 tests pass on PostgreSQL; system and migration checks pass. OpenAPI validation passed during the initial implementation.
+- Fixed pre-existing multiline Django tags in detail, login and registration templates found by tests.
+
+- Added import_steam_tags and migration 0013 with a per-game completion timestamp; selects up to ten distinct tag names by vote count, preserves manual tags and resolves slug collisions.
+- Completed tag import for all 998 Steam games: 994 have ten tags, two have eight and two have six (all available source tags). Stored 9,968 game-tag links using 353 distinct Steam-linked tags; no game was skipped or left without tags.
+- Verified 24 live HTML/API tag filters against database results, combined title/genre/tag filtering, tag links on game details and source rankings for three representative games.
+- Re-running tag import reports zero pending games and performs no source requests. Nine new tests cover ranking, collisions, preservation, resumption and filtering.
+
 ## Next Version
 
 Continue with: Version 0.10.0 - Frontend Polish.

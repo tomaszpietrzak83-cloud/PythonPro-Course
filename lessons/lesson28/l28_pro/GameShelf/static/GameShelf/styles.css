@@ -1,11 +1,15 @@
 :root {
-  --background: #f4f7fb;
-  --surface: #ffffff;
-  --ink: #172033;
-  --muted: #63708a;
-  --line: #dce3ef;
-  --accent: #635bff;
-  --accent-dark: #4942d3;
+  --background: #392650;
+  --surface: #4c3868;
+  --ink: #faf5ff;
+  --muted: #ded0ed;
+  --line: #79628f;
+  --accent: #ceb1ff;
+  --accent-dark: #7950ad;
+  --game-surface: #79cbc4;
+  --game-ink: #f5ff52;
+  --game-text-shadow: 0 1px 2px #123f3c, 1px 0 1px #123f3c,
+    -1px 0 1px #123f3c, 0 -1px 1px #123f3c, 0 0 7px #f5ff5240;
   --shadow: 0 18px 45px rgba(27, 39, 74, 0.09);
 }
 
@@ -172,6 +176,8 @@ nav {
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   font: inherit;
+  color: var(--ink);
+  background: var(--surface);
 }
 .entry-form {
   max-width: 680px;
@@ -220,7 +226,7 @@ nav {
   margin-bottom: 0;
 }
 .errorlist {
-  color: #a52638;
+  color: #ffb7c3;
 }
 .message {
   padding: 1rem 1.25rem;
@@ -230,7 +236,7 @@ nav {
 }
 .message.success {
   border-color: #a6d8bf;
-  background: #effaf3;
+  background: #234f48;
 }
 .library-actions {
   margin-top: 1.5rem;
@@ -319,7 +325,7 @@ h1 {
   margin-top: 1rem;
   padding: 0.8rem 1.2rem;
   border-radius: 0.65rem;
-  background: var(--accent);
+  background: #7950ad;
   color: white;
   font-weight: 800;
   text-decoration: none;
@@ -371,6 +377,8 @@ h1 {
 }
 
 .game-card {
+  position: relative;
+  isolation: isolate;
   min-height: 245px;
   transition:
     transform 160ms ease,
@@ -390,13 +398,13 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  background: #efedff;
+  aspect-ratio: 460 / 215;
+  object-fit: contain;
+  background: var(--game-surface);
   border-radius: 1rem 1rem 0 0;
 }
 .detail-cover {
-  max-width: 300px;
+  max-width: 100%;
   height: auto;
   margin-bottom: 2rem;
   border-radius: 0.65rem;
@@ -410,7 +418,63 @@ h1 {
   color: var(--accent);
 }
 
+/* Stretch the title link over the card without nesting other links inside it. */
+.game-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1rem;
+}
+
+.game-card-link:focus-visible::after {
+  outline: 3px solid var(--game-ink);
+  outline-offset: 4px;
+}
+
+.game-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-tags li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.game-tag {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #387e77;
+  border-radius: 999px;
+  background: #245d59;
+  color: var(--game-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.game-tag:hover {
+  background: #173f3c;
+}
+
+.game-tag:focus-visible {
+  outline: 3px solid #392650;
+  outline-offset: 2px;
+}
+
 .game-card .text-link {
+  position: relative;
+  z-index: 2;
   display: inline-block;
   margin-top: 1.5rem;
 }
@@ -450,6 +514,41 @@ h1 {
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+/* Keep the requested yellow lettering legible against the light teal cards. */
+.game-card,
+.detail-card {
+  background: var(--game-surface);
+  border-color: #a6e6df;
+  color: var(--game-ink);
+  text-shadow: var(--game-text-shadow);
+}
+
+.game-card p,
+.game-card .text-link,
+.game-card h2 a:hover,
+.detail-card .detail-description,
+.detail-card .eyebrow,
+.detail-card .release-date,
+.detail-card .text-link {
+  color: var(--game-ink);
+}
+
+.game-card .library-badge {
+  background: #245d59;
+  color: var(--game-ink);
+}
+
+.game-card a:hover,
+.detail-card a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.detail-card .button {
+  color: var(--game-ink);
+  text-shadow: none;
 }
 
 .site-footer {
