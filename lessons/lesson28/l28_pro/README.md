@@ -1,4 +1,4 @@
-# GameShelf 0.9.0.3
+# GameShelf 1.0.0
 
 Katalog gier z rejestracją i prywatną biblioteką użytkownika. Gra może należeć
 do posiadanych albo wishlisty. W bibliotece można edytować status rozgrywki,
@@ -18,6 +18,14 @@ python manage.py runserver
 ```
 
 Katalog: `/games/`, biblioteka: `/library/`, panel administratora: `/admin/`.
+Dokumentacja API: `/api/schema/swagger-ui/` (Swagger UI) i `/api/schema/redoc/` (ReDoc).
+Katalog HTML pokazuje po 24 gry i zachowuje filtry podczas zmiany strony.
+
+Przy konfiguracji od zera utwórz bazę PostgreSQL i ustaw własne wartości w
+lokalnym `../.env`: `DJANGO_SECRET_KEY`, `POSTGRES_DB`, `POSTGRES_USER`,
+`POSTGRES_PASSWORD`, `POSTGRES_HOST` i `POSTGRES_PORT`. Do pracy lokalnej
+ustaw `DJANGO_DEBUG=True`, aby serwer deweloperski obsługiwał pliki statyczne
+i okładki. Konto admina utworzysz przez `python manage.py createsuperuser`.
 
 ## Seeder
 
@@ -103,6 +111,8 @@ do publicznego katalogu; uprawniony administrator ma dostęp do nich w formularz
 python manage.py test GameShelf
 python manage.py check
 python manage.py makemigrations --check --dry-run
+python manage.py migrate --check
+python manage.py spectacular --validate --fail-on-warn
 ```
 
 Testy obejmują modele, rejestrację i sesje, filtrowanie, podpowiedzi, oba rodzaje

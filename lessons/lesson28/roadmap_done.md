@@ -390,6 +390,13 @@ Status: done.
 - Kept Django templates and the existing CSS theme as the frontend implementation.
 - Browser checks at 390 px: catalog, second page, registration, login, details, wishlist and entry editing; no horizontal overflow in the catalog or library.
 
-## Next Version
+## Version 1.0.0 - Final Review
 
-Continue with: Version 1.0.0 - Final Review.
+Status: done.
+
+- Final course release: public catalog, saved games and wishlist, private progress and notes,
+  admin, Faker, optional imports, uploaded covers and documented library API.
+- Checked the main browser flow with a disposable account and retained the Swagger demo steps in the README.
+- Updated the OpenAPI release version, setup instructions and all four generated Polish guides.
+- Passed all 130 tests on PostgreSQL, Django system checks, migration checks,
+  and OpenAPI validation without warnings; confirmed 100 FAKE and 998 Steam games in the local database.

@@ -357,7 +357,7 @@ Implementacja: [l28_pro/GameShelf/templates/base.html](l28_pro/GameShelf/templat
 
 ## Wersja 1.0.0 — Przegląd końcowy
 
-**Stan: zaplanowane.** Cel: Oddać kompletny projekt zaliczeniowy.
+**Stan: wykonane.** Cel: Oddać kompletny projekt zaliczeniowy.
 
 1. Uruchomić wszystkie testy i django check.
 2. Przeklikać główny przepływ.
@@ -366,7 +366,7 @@ Implementacja: [l28_pro/GameShelf/templates/base.html](l28_pro/GameShelf/templat
 5. Uaktualnić README i opisać aplikację.
 6. Potwierdzić seeder 100 FAKE, upload ImageField oraz API i Swagger z etapów 0.9.0.1/0.9.0.2.
 
-Miejsce do rozbudowy: [l28_pro/README.md](l28_pro/README.md#L1).
+Implementacja: [l28_pro/README.md](l28_pro/README.md#L1).
 
 ## Reguła po każdej wersji
 
