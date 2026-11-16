@@ -41,7 +41,9 @@ class Game(models.Model):
         null=True, blank=True, unique=True
     )
     external_cover_url = models.URLField(max_length=1000, blank=True)
-    steam_tags_imported_at = models.DateTimeField(null=True, blank=True, editable=False)
+    steam_tags_imported_at = models.DateTimeField(
+        null=True, blank=True, editable=False
+    )
     rawg_id = models.PositiveBigIntegerField(null=True, blank=True, unique=True)
     seed_key = models.CharField(
         max_length=80, unique=True, null=True, blank=True, editable=False

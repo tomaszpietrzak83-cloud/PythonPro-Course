@@ -19,27 +19,44 @@ def free_port(port):
     """Zakończ proces nasłuchujący na wybranym porcie przed startem."""
     if sys.platform == "win32":
         lookup = subprocess.run(
-            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-             f"Get-NetTCPConnection -State Listen -LocalPort {port} "
-             "-ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique"],
-            capture_output=True, text=True,
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-NonInteractive",
+                "-Command",
+                f"Get-NetTCPConnection -State Listen -LocalPort {port} "
+                "-ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique",
+            ],
+            capture_output=True,
+            text=True,
         )
     else:
         lookup = subprocess.run(
             ["lsof", "-t", f"-iTCP:{port}", "-sTCP:LISTEN"],
-            capture_output=True, text=True,
+            capture_output=True,
+            text=True,
         )
-    owners = {int(line.strip()) for line in lookup.stdout.splitlines() if line.strip().isdigit()}
+    owners = {
+        int(line.strip())
+        for line in lookup.stdout.splitlines()
+        if line.strip().isdigit()
+    }
     for pid in owners:
         if pid in (0, os.getpid(), os.getppid()):
-            raise RuntimeError(f"Nie można zakończyć procesu {pid} na porcie {port}.")
+            raise RuntimeError(
+                f"Nie można zakończyć procesu {pid} na porcie {port}."
+            )
         print(f"Zwalniam port {port}: zatrzymuję proces {pid}.", flush=True)
         if sys.platform == "win32":
             stopped = subprocess.run(
-                ["taskkill.exe", "/PID", str(pid), "/F"], capture_output=True, text=True,
+                ["taskkill.exe", "/PID", str(pid), "/F"],
+                capture_output=True,
+                text=True,
             )
             if stopped.returncode:
-                raise RuntimeError(f"Nie udało się zakończyć procesu {pid}: {stopped.stderr.strip() or stopped.stdout.strip()}")
+                raise RuntimeError(
+                    f"Nie udało się zakończyć procesu {pid}: {stopped.stderr.strip() or stopped.stdout.strip()}"
+                )
         else:
             os.kill(pid, signal.SIGKILL)
     for _ in range(40):
@@ -49,7 +66,9 @@ def free_port(port):
             return
         except OSError:
             time.sleep(0.1)
-    raise RuntimeError(f"Port {port} nadal jest niedostępny. Sprawdź uprawnienia procesu.")
+    raise RuntimeError(
+        f"Port {port} nadal jest niedostępny. Sprawdź uprawnienia procesu."
+    )
 
 
 def open_when_ready(url):
@@ -111,6 +130,7 @@ def main():
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     from course_runtime import use_course_python
+
     use_course_python(__file__)
     local_python = BASE_DIR.parents[2] / (
         ".venv/Scripts/python.exe"

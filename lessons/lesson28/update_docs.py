@@ -68,7 +68,7 @@ def defined_test_count():
     return sum(
         isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         and node.name.startswith("test_")
-        for path in APP.glob("test*.py")
+        for path in APP.rglob("test*.py")
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
     )
 

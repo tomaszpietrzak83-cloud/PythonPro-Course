@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from GameShelf.models import Game, Tag
+
 from .import_steam import STEAMSPY_URL, fetch_json
 
 
@@ -24,8 +25,10 @@ def top_tags(payload, appid):
         (
             (name.strip(), votes)
             for name, votes in tags.items()
-            if isinstance(name, str) and 0 < len(name.strip()) <= 80
-            and type(votes) is int and votes > 0
+            if isinstance(name, str)
+            and 0 < len(name.strip()) <= 80
+            and type(votes) is int
+            and votes > 0
         ),
         key=lambda item: (-item[1], item[0].casefold()),
     )
@@ -88,17 +91,25 @@ class Command(BaseCommand):
         for index, game in enumerate(games, start=1):
             if index > 1:
                 time.sleep(delay)
-            payload = fetch_json(STEAMSPY_URL, request="appdetails", appid=game.steam_app_id)
+            payload = fetch_json(
+                STEAMSPY_URL, request="appdetails", appid=game.steam_app_id
+            )
             try:
                 names = top_tags(payload, game.steam_app_id)
             except ValueError:
                 skipped += 1
-                self.stderr.write(f"Steam {game.steam_app_id}: invalid tags; retry next run.")
+                self.stderr.write(
+                    f"Steam {game.steam_app_id}: invalid tags; retry next run."
+                )
                 continue
             save_tags(game, names)
             updated += 1
             empty += int(not names)
-            self.stdout.write(f"[{index}/{len(games)}] Steam {game.steam_app_id}: {len(names)} tags.")
-        self.stdout.write(self.style.SUCCESS(
-            f"Updated {updated}; without source tags {empty}; skipped {skipped}."
-        ))
+            self.stdout.write(
+                f"[{index}/{len(games)}] Steam {game.steam_app_id}: {len(names)} tags."
+            )
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Updated {updated}; without source tags {empty}; skipped {skipped}."
+            )
+        )
